@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic'
 
+import opening from '@/lib/nycOpening.json'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getNextOrderNumber } from '@/lib/orderNumber'
@@ -19,6 +20,9 @@ function validDraftKey(value: unknown) {
 }
 
 export async function POST(request: NextRequest) {
+  if (opening.reservationsPaused) {
+    return NextResponse.json({ error: 'NYC reservations are currently closed.', code: 'nyc_reservations_closed' }, { status: 409 })
+  }
   try {
     const body = await request.json()
     requireDeliveryMethod(body?.deliveryType)

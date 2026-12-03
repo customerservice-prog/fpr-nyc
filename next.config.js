@@ -1,3 +1,4 @@
+const { reservationsPaused } = require('./lib/nycOpening.json')
 // Exact NYC logo (single source of truth: lib/nycBrand.ts). Retired NYC logo and icon
 // files were removed from public/; their old URLs redirect here so cached pages,
 // already-sent emails, bookmarks and browsers never show an old logo.
@@ -81,10 +82,35 @@ const nextConfig = {
       ...privatePaths.map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, follow'}]})),
     ]
   },
+  async rewrites() {
+    if (!reservationsPaused) return []
+    return { beforeFiles: [{ source: '/', destination: '/nyc-opening' }], afterFiles: [], fallback: [] }
+  },
   async redirects() {
     // Keep temporary-host redirects internal to this NYC service. Custom-domain
     // canonicalization will be added only when the final NYC domain is connected.
     return [
+      ...(reservationsPaused ? [
+        '/checkout', '/party-rentals-:area',
+        '/category/:path*',
+        '/items/:path*',
+        '/order-by-date/:path*',
+        '/weddings/:path*',
+        '/wedding-packages/:path*',
+        '/wedding-vendors/:path*',
+        '/design-your-event/:path*',
+        '/event-planning/:path*',
+        '/service-area/:path*',
+        '/graduation-rentals/:path*',
+        '/chiavari-chair-rentals/:path*',
+        '/popular-rentals/:path*',
+        '/gallery/:path*',
+        '/contact_us/:path*',
+        '/about_us/:path*',
+        '/employment/:path*',
+        '/frequently_asked_questions/:path*',
+        '/cart/:path*',
+      ].map(source => ({ source, destination: '/', permanent: false })) : []),
       ...RETIRED_NYC_LOGO_PATHS.map((source) => ({ source, destination: NYC_LOGO_PATH, permanent: false })),
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/home', destination: '/', permanent: true },

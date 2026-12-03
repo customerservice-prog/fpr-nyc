@@ -1,3 +1,4 @@
+import opening from '@/lib/nycOpening.json'
 import Header from '@/components/public/Header'
 import Footer from '@/components/public/Footer'
 import StickyBar from '@/components/public/StickyBar'; import MobileHeader from '@/components/public/MobileHeader'; import MobileBottomNav from '@/components/public/MobileBottomNav'
@@ -10,6 +11,7 @@ import { prisma } from '@/lib/prisma'
 export const dynamic = 'force-dynamic'
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  if (opening.reservationsPaused) return <main>{children}</main>
   let navItems: { label: string; url: string }[] = []
   let theme: { headerStyle:number; footerStyle:string; btnPrimaryColor:string; btnPrimaryColorBg:string; globalCustomCode:string|null } | null = null
   try { navItems = await prisma.navigationItem.findMany({ where:{isActive:true}, orderBy:{sortOrder:'asc'} }) } catch { navItems=[] }

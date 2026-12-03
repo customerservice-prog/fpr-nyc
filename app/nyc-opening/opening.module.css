@@ -1,0 +1,65 @@
+.page {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  min-height: 100svh;
+  background: #10152c;
+  color: #fff;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 6rem;
+  padding: .65rem clamp(1.35rem, 5.8vw, 7rem);
+  background: #fff;
+  color: #18203c;
+}
+.brand { display: block; width: clamp(8rem, 13vw, 10rem); height: auto; }
+.location { margin: 0; font-size: clamp(.875rem, 1.35vw, 1.05rem); font-weight: 600; text-align: right; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: calc(100vh - 6rem);
+  min-height: calc(100svh - 6rem);
+  background: #18203c;
+}
+.scene, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { z-index: -2; object-fit: cover; object-position: 56% 50%; }
+.hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7,14,31,.38), transparent 70%),
+    linear-gradient(0deg, rgba(5,11,29,.95), rgba(7,13,30,.65) 29%, rgba(11,15,28,.05) 75%);
+}
+.message { padding: clamp(4rem, 10vh, 8rem) clamp(1.45rem, 6vw, 7.5rem); }
+.title {
+  margin: 0;
+  font-family: "DM Serif Text", Georgia, "Times New Roman", serif;
+  font-size: clamp(3.75rem, 8.4vw, 8.8rem);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.title::before { content: ""; display: block; width: 3.75rem; height: .25rem; background: #ffd34a; margin-bottom: 1.45rem; }
+.details {
+  max-width: 38ch;
+  margin: 1.15rem 0 0;
+  color: #fff;
+  font-size: clamp(1.08rem, 1.65vw, 1.42rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (max-width: 38rem) {
+  .masthead { min-height: 5.25rem; }
+  .hero { min-height: calc(100vh - 5.25rem); min-height: calc(100svh - 5.25rem); }
+  .scene { object-position: 53% center; }
+  .message { padding-bottom: max(3.5rem, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .hero { min-height: 20rem; }
+}

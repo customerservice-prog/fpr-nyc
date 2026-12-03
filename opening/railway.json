@@ -1,0 +1,1 @@
+{"build":{"builder":"DOCKERFILE","dockerfilePath":"opening/Dockerfile","watchPatterns":["opening/**","app/nyc-opening/**","public/brand/**","public/images/**"]},"deploy":{"healthcheckPath":"/health","preDeployCommand":[],"sleepApplication":true,"restartPolicyType":"ON_FAILURE"}}
